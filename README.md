@@ -8,8 +8,11 @@ Quick HTML generation library
 import redtea as rt
 
 output = rt.Div(
-    {'id': "heidi"},
-    {'class': ["primary parent"]},
+    {
+        'id': "heidi",
+        'class': ["primary parent"]
+    },
+    {'data-on:click': "@get('updates')"},
     "Hello ",
     rt.Span(
         "Red T", 34, " !"
@@ -21,10 +24,27 @@ output = rt.Div(
 
 ## Comments
 
-no async, leave that to the web framework
+Basically a stario x htpy lovechild.
 
-maybe htpy shorthands ("#id .class .class")
+HTML generation is synchronous.
 
-yes attrs overwrite
+I'd like to have htpy shorthands ("#id .class .class")
+in the future. Not sure where to put that:
+in an item, an argument...?
 
-python 3.? (match syntax)
+Yes, attrs overwrite.
+
+Python >= 3.10 
+because I like the match syntax.
+
+Making a custom tag is easy:
+
+```python
+import redtea as rt
+
+MyTag = rt.Tag("my-tag", void=True)
+
+print(MyTag())
+
+# <my-tag/>
+```

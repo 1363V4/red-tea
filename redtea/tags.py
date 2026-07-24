@@ -3,7 +3,8 @@ from dataclasses import dataclass
 
 
 def _escape(value):
-    return escape(str(value), quote=True)
+    # ... why would you escape quotes?
+    return escape(str(value), quote=False)
 
 
 def _attrs_to_str(attrs):
@@ -95,4 +96,4 @@ class RawHTML:
 
 
 def Comment(text):
-    return RawHTML(f"<!--{str(text).replace('--', '- -')}-->")
+    return RawHTML(f"<!--{str(text).replace('--', '')}-->")
