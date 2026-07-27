@@ -48,3 +48,6 @@ print(MyTag())
 
 # <my-tag/>
 ```
+
+Thinking about it, it's not really what I wanted:
+why can't i write pieces of html in a folder and compose that.
